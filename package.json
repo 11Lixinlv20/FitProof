@@ -1,0 +1,22 @@
+{
+  "name": "fitproof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FitProof · 先看懂企业怎么筛，再让简历精准匹配。",
+  "packageManager": "pnpm@10.26.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @fitproof/api --filter @fitproof/extension dev",
+    "build:packages": "corepack pnpm --filter @fitproof/contracts build && corepack pnpm --filter @fitproof/domain build && corepack pnpm --filter @fitproof/local-store build",
+    "build": "corepack pnpm build:packages && corepack pnpm --filter @fitproof/api build && corepack pnpm --filter @fitproof/extension build",
+    "test": "corepack pnpm -r --if-present test",
+    "typecheck": "corepack pnpm build:packages && corepack pnpm -r --if-present typecheck",
+    "check": "corepack pnpm typecheck && corepack pnpm test && corepack pnpm build"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
